@@ -228,49 +228,62 @@
 
           <div class="recap-gallery">
             <figure class="recap-photo">
-              <img src="assets/recap/2026-243-community.jpg" alt="Three attendees smile together in front of the Manifest 2026 screen." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: Friends and colleagues at the gathering."><img src="assets/recap/2026-243-community.jpg" alt="Three attendees smile together in front of the Manifest 2026 screen." loading="lazy" decoding="async"></button>
               <figcaption>Friends and colleagues at the gathering.</figcaption>
             </figure>
             <figure class="recap-photo">
-              <img src="assets/recap/2026-254-venue.jpg" alt="The stage and screen display Manifest 2026 branding in a red-curtained venue." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: The Manifest 2026 stage."><img src="assets/recap/2026-254-venue.jpg" alt="The stage and screen display Manifest 2026 branding in a red-curtained venue." loading="lazy" decoding="async"></button>
               <figcaption>The Manifest 2026 stage.</figcaption>
             </figure>
             <figure class="recap-photo">
-              <img src="assets/recap/2026-257-guests.jpg" alt="Six Manifest 2026 guests pose together at the venue." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: Connecting in the room."><img src="assets/recap/2026-257-guests.jpg" alt="Six Manifest 2026 guests pose together at the venue." loading="lazy" decoding="async"></button>
               <figcaption>Connecting in the room.</figcaption>
             </figure>
             <figure class="recap-photo">
-              <img src="assets/recap/2026-277-audience.jpg" alt="Audience members listen closely during a Manifest 2026 session." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: Thoughtful moments in the audience."><img src="assets/recap/2026-277-audience.jpg" alt="Audience members listen closely during a Manifest 2026 session." loading="lazy" decoding="async"></button>
               <figcaption>Thoughtful moments in the audience.</figcaption>
             </figure>
             <figure class="recap-photo">
-              <img src="assets/recap/2026-13-conversation.jpg" alt="A guest in a light pinstripe jacket shares a thought during the event." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: Ideas shared in conversation."><img src="assets/recap/2026-13-conversation.jpg" alt="A guest in a light pinstripe jacket shares a thought during the event." loading="lazy" decoding="async"></button>
               <figcaption>Ideas shared in conversation.</figcaption>
             </figure>
             <figure class="recap-photo">
-              <img src="assets/recap/2026-16-community.jpg" alt="Attendees pose together beneath the Manifest 2026 event screen." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: The Manifest 2026 community, together."><img src="assets/recap/2026-16-community.jpg" alt="Attendees pose together beneath the Manifest 2026 event screen." loading="lazy" decoding="async"></button>
               <figcaption>The Manifest 2026 community, together.</figcaption>
             </figure>
             <figure class="recap-photo">
-              <img src="assets/recap/2026-208-stage-talk.jpg" alt="A speaker addresses seated attendees during Manifest 2026." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: Practical ideas from the stage."><img src="assets/recap/2026-208-stage-talk.jpg" alt="A speaker addresses seated attendees during Manifest 2026." loading="lazy" decoding="async"></button>
               <figcaption>Practical ideas from the stage.</figcaption>
             </figure>
             <figure class="recap-photo">
-              <img src="assets/recap/2026-218-speaker.jpg" alt="A woman speaks to attendees from the Manifest 2026 stage." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: Stories shared with the room."><img src="assets/recap/2026-218-speaker.jpg" alt="A woman speaks to attendees from the Manifest 2026 stage." loading="lazy" decoding="async"></button>
               <figcaption>Stories shared with the room.</figcaption>
             </figure>
             <figure class="recap-photo">
-              <img src="assets/recap/2026-223-discussion.jpg" alt="Attendees take part in a discussion in a room lined with bookshelves." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: Conversations around the table."><img src="assets/recap/2026-223-discussion.jpg" alt="Attendees take part in a discussion in a room lined with bookshelves." loading="lazy" decoding="async"></button>
               <figcaption>Conversations around the table.</figcaption>
             </figure>
             <figure class="recap-photo">
-              <img src="assets/recap/2026-18-celebration.jpg" alt="Attendees celebrate together onstage beneath the Manifest 2026 screen." loading="lazy" decoding="async">
+              <button class="recap-image-button" type="button" data-recap-open aria-label="Open photo: The community celebrating together."><img src="assets/recap/2026-18-celebration.jpg" alt="Attendees celebrate together onstage beneath the Manifest 2026 screen." loading="lazy" decoding="async"></button>
               <figcaption>The community celebrating together.</figcaption>
             </figure>
           </div>
         </div>
       </section>
 
+      <dialog id="recap-lightbox" class="recap-lightbox" aria-label="Manifest 2026 photo gallery">
+        <div class="recap-lightbox-panel">
+          <button class="recap-lightbox-control recap-lightbox-close" type="button" data-recap-close aria-label="Close photo viewer" autofocus><span aria-hidden="true">×</span></button>
+          <div class="recap-lightbox-stage">
+            <button class="recap-lightbox-control" type="button" data-recap-previous aria-label="Previous photo"><span aria-hidden="true">←</span></button>
+            <figure class="recap-lightbox-figure">
+              <img class="recap-lightbox-image" data-recap-image alt="">
+              <figcaption><span data-recap-caption></span><span data-recap-count aria-live="polite"></span></figcaption>
+            </figure>
+            <button class="recap-lightbox-control" type="button" data-recap-next aria-label="Next photo"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </dialog>
       <section class="quote-section" aria-labelledby="feedback-title">
         <div class="quote-inner wrap">
           <div class="quote-mark" aria-hidden="true">“</div>

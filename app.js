@@ -66,3 +66,59 @@ if (quoteCarousel && quoteSlides.length > 0) {
     }
   });
 }
+
+const recapGallery = document.querySelector(".recap-gallery");
+const recapLightbox = document.querySelector("#recap-lightbox");
+
+if (recapGallery && recapLightbox) {
+  const recapTriggers = [...recapGallery.querySelectorAll("[data-recap-open]")];
+  const recapImage = recapLightbox.querySelector("[data-recap-image]");
+  const recapCaption = recapLightbox.querySelector("[data-recap-caption]");
+  const recapCount = recapLightbox.querySelector("[data-recap-count]");
+  const closeRecapLightbox = recapLightbox.querySelector("[data-recap-close]");
+  const previousRecapImage = recapLightbox.querySelector("[data-recap-previous]");
+  const nextRecapImage = recapLightbox.querySelector("[data-recap-next]");
+  let currentRecapImage = 0;
+  let lastRecapTrigger = null;
+
+  function showRecapImage(index) {
+    currentRecapImage = (index + recapTriggers.length) % recapTriggers.length;
+    const trigger = recapTriggers[currentRecapImage];
+    const sourceImage = trigger.querySelector("img");
+    const caption = trigger.closest("figure")?.querySelector("figcaption");
+
+    recapImage.src = sourceImage.src;
+    recapImage.alt = sourceImage.alt;
+    recapCaption.textContent = caption?.textContent.trim() || sourceImage.alt;
+    recapCount.textContent = String(currentRecapImage + 1) + " / " + recapTriggers.length;
+  }
+
+  recapTriggers.forEach((trigger, index) => {
+    trigger.addEventListener("click", () => {
+      lastRecapTrigger = trigger;
+      showRecapImage(index);
+      recapLightbox.showModal();
+      closeRecapLightbox.focus();
+    });
+  });
+
+  previousRecapImage?.addEventListener("click", () => showRecapImage(currentRecapImage - 1));
+  nextRecapImage?.addEventListener("click", () => showRecapImage(currentRecapImage + 1));
+  closeRecapLightbox?.addEventListener("click", () => recapLightbox.close());
+
+  recapLightbox.addEventListener("click", (event) => {
+    if (event.target === recapLightbox) recapLightbox.close();
+  });
+
+  recapLightbox.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showRecapImage(currentRecapImage - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showRecapImage(currentRecapImage + 1);
+    }
+  });
+
+  recapLightbox.addEventListener("close", () => lastRecapTrigger?.focus());
+}
